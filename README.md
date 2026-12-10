@@ -10,7 +10,7 @@
 
 **Celestial Choreography** bridges analytical classical mechanics and computational astrodynamics to study how multi-body gravitational interactions produce both delicate equilibrium configurations and chaotic orbital trajectories.
 
-Starting from the integrable gravitational two-body problem and non-inertial rotating reference frames, the project investigates the **Circular Restricted Three-Body Problem (CR3BP)**, derives the **Jacobi integral** and **effective potential** $\Omega(x, y, z)$, computes the five **Lagrange points ($L_1$–$L_5$)**, analyzes their linear stability via **Routh's criterion** ($\mu_c \approx 0.03852$), and extends into general **3D $N$-body numerical integration** as well as the **Bicircular Restricted Four-Body Problem (BR4BP)**.
+Starting from the integrable gravitational two-body problem and non-inertial rotating reference frames, the project investigates the **Circular Restricted Three-Body Problem (CR3BP)**, derives the **Jacobi integral** and **effective potential** $\Omega(x, y, z)$, computes the five **Lagrange points** ($L_1$ - $L_5$), analyzes their linear stability via **Routh's criterion** ($\mu_c \approx 0.03852$), and extends into general **3D $N$-body numerical integration** as well as the **Bicircular Restricted Four-Body Problem (BR4BP)**.
 
 ---
 
@@ -20,7 +20,7 @@ Starting from the integrable gravitational two-body problem and non-inertial rot
   - Solves the collinear equilibrium condition $\partial \Omega / \partial x = 0$ along $y = z = 0$ to $10^{-14}$ tolerance using Newton's method with Hill-sphere asymptotic initial guesses.
   - Computes triangular equilibrium points $(L_4, L_5) = (0.5 - \mu, \pm\sqrt{3}/2)$ and transforms coordinates between non-dimensional barycentric units and physical distances (km) via `astropy.constants` and `astropy.units` for **Earth–Moon** and **Sun–Earth** systems.
 - **CR3BP Effective Potential Visualizer ([`src/cr3bp_effective_potential.py`](src/cr3bp_effective_potential.py))**
-  - Evaluates the softened rotating-frame effective potential $\Omega(x^*, y^*) = \frac{1}{2}(x^{*2} + y^{*2}) + \frac{1 - \mu}{r_1} + \frac{\mu}{r_2}$ over a $1500 \times 1500$ masked grid.
+  - Evaluates the softened rotating-frame effective potential $\Omega(x^\ast, y^\ast) = \frac{1}{2}(x^{\ast 2} + y^{\ast 2}) + \frac{1 - \mu}{r_1} + \frac{\mu}{r_2}$ over a $1500 \times 1500$ masked grid.
   - Generates three-panel visualizations (**equipotential contours**, **global power-normalized color height map**, and **3D potential surface**) across three mass-ratio regimes:
     - Small mass ratio ($\mu = 0.001$, $L_4/L_5$ stable)
     - Earth–Moon system ($\mu \approx 0.01215366$, $L_4/L_5$ stable)
